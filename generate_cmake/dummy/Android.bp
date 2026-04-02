@@ -1,0 +1,33 @@
+cc_defaults {
+    name: "libnldummy-defaults",
+    vendor: true,
+    cflags: [
+        "-O2",
+        "-Wall",
+        "-Wno-unused-parameter",
+    ],
+    cppflags: [
+        "-fexceptions",
+    ],
+    static_libs: [],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libbinder",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "libhidltransport",
+        "liblog",
+        "libutils",
+    ],
+    header_libs: [],
+}
+
+cc_library_shared {
+    name: "libnldummy",
+    defaults: ["libnldummy-defaults"],
+    srcs: [
+        "main.cpp",
+    ],
+}
